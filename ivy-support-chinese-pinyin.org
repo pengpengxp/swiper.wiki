@@ -47,7 +47,7 @@ example: =你好= can be match by type =!nh= .
           ((equal (substring str 0 1) "!")
            (mapconcat 'my-pinyinlib-build-regexp-string
                       (remove nil (mapcar 'my-pinyin-regexp-helper (split-string
-                                                                    (replace-in-string str "!" "") "")))
+                                                                    (replace-regexp-in-string "!" "" str) "")))
                       ""))
           nil))
 
